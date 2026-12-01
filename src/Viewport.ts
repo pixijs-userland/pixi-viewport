@@ -1,4 +1,6 @@
-import { Container, DestroyOptions, EventSystem, IHitArea, Point, PointData, Rectangle, Ticker, View } from 'pixi.js';
+import {
+    Container, ContainerOptions, DestroyOptions, EventSystem, IHitArea, Point, PointData, Rectangle, Ticker, View,
+} from 'pixi.js';
 import { InputManager } from './InputManager.js';
 import { PluginManager } from './PluginManager.js';
 import {
@@ -99,6 +101,21 @@ export interface IViewportOptions
      * @default PIXI.Ticker.shared
      */
     ticker?: Ticker;
+
+    /**
+     * Options passed to the PIXI.Container constructor, such as `label`, `x`, `y`, `scale`, `alpha`, `children` or
+     * `parent`.
+     *
+     * The viewport manages a few of these itself:
+     * - `eventMode` is always set to `'static'` so the viewport receives input.
+     * - `hitArea` is replaced by the viewport's own hit area. Use `forceHitArea` to set a fixed one.
+     * - `width` and `height` scale the container's contents, and a new viewport has none, so they have no effect.
+     *   Use `screenWidth`, `screenHeight`, `worldWidth` and `worldHeight`.
+     *
+     * @example
+     * new Viewport({ events: app.renderer.events, containerOptions: { label: 'world', x: 100, y: 50 } });
+     */
+    containerOptions?: ContainerOptions;
 }
 
 /** @category Advanced */
@@ -217,7 +234,7 @@ export class Viewport extends Container
      */
     constructor(options: IViewportOptions)
     {
-        super();
+        super(options.containerOptions);
         this.options = {
             ...DEFAULT_VIEWPORT_OPTIONS,
             ...options,

@@ -1,4 +1,4 @@
-import { Point, Ticker } from 'pixi.js';
+import { Container, Point, Rectangle, Ticker } from 'pixi.js';
 import { describe, expect, it, vi } from 'vitest';
 import { createViewport, frames, SCREEN_HEIGHT, SCREEN_WIDTH, WORLD_HEIGHT, WORLD_WIDTH } from './helpers';
 
@@ -17,6 +17,40 @@ describe('Viewport', () =>
         expect(viewport.options.stopPropagation).toBe(false);
         expect(viewport.options.ignoreWheelFromOtherElements).toBe(false);
         expect(viewport.eventMode).toBe('static');
+    });
+
+    it('passes containerOptions to the Container', () =>
+    {
+        const { viewport } = createViewport({
+            containerOptions: { label: 'world', alpha: 0.5, x: 10, y: 20, scale: 2, zIndex: 3 },
+        });
+
+        expect(viewport.label).toBe('world');
+        expect(viewport.alpha).toBe(0.5);
+        expect(viewport.x).toBe(10);
+        expect(viewport.y).toBe(20);
+        expect(viewport.scale.x).toBe(2);
+        expect(viewport.scale.y).toBe(2);
+        expect(viewport.zIndex).toBe(3);
+    });
+
+    it('adds children from containerOptions', () =>
+    {
+        const child = new Container();
+        const { viewport } = createViewport({ containerOptions: { children: [child] } });
+
+        expect(viewport.children).toContain(child);
+    });
+
+    it('keeps its own eventMode and hitArea over containerOptions', () =>
+    {
+        const { viewport } = createViewport({
+            containerOptions: { eventMode: 'none', hitArea: new Rectangle(1, 2, 3, 4) },
+        });
+
+        expect(viewport.eventMode).toBe('static');
+        viewport.update(16);
+        expect(viewport.hitArea).not.toEqual(new Rectangle(1, 2, 3, 4));
     });
 
     it('adds and removes its ticker listener', () =>

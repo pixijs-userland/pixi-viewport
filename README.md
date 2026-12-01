@@ -12,6 +12,10 @@ If pixi-viewport is useful to you, you can [sponsor its development on GitHub](h
 
 Starting in October 2026, [Claude](https://www.anthropic.com/claude) (an AI model by Anthropic) assists with editing this code, including code review, bug fixes, and changes to documentation. A maintainer reviews every change before it is released. If you prefer not to use software developed with AI assistance, please take this into account when choosing whether to use pixi-viewport.
 
+## v7.1.0
+
+Adds `containerOptions`, which passes pixi's `ContainerOptions` to the underlying `Container`, for example `new Viewport({ events, containerOptions: { label: 'world', x: 100 } })`. The viewport still sets `eventMode` and `hitArea` itself (use `forceHitArea` for a fixed hit area). Thanks to [@mspiess](https://github.com/mspiess) ([#538](https://github.com/pixijs-userland/pixi-viewport/pull/538)).
+
 ## v7.0.3
 
 Fixes `clamp()` with numeric bounds once the bounds fit on screen, for example after zooming out. The view jumped to center on `0..worldWidth` instead of on the bounds you passed, so content at negative coordinates couldn't be centered. Underflow (`center`, or an edge like `top-left`) now places the bounds you passed. `direction: 'all'`, `true` bounds and one-sided clamps behave as before.
