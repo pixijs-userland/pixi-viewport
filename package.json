@@ -82,7 +82,7 @@
         "typedoc-github-theme": "0.4.0",
         "typedoc-plugin-mdn-links": "5.1.1",
         "typescript": "5.6.2",
-        "vite": "8.3.5",
+        "vite": "8.3.7",
         "vite-plugin-dts": "5.1.2",
         "vitest": "5.0.5"
     }
