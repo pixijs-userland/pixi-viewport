@@ -283,14 +283,6 @@ export class Animate extends Plugin
                     this.keepCenter,
                     this.width === null);
             }
-            if (this.width === null)
-            {
-                this.parent.scale.x = this.parent.scale.y;
-            }
-            else if (this.height === null)
-            {
-                this.parent.scale.y = this.parent.scale.x;
-            }
             if (!this.keepCenter)
             {
                 const startX = this.startX as number;

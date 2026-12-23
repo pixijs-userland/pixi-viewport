@@ -189,6 +189,40 @@ describe('Animate', () =>
         expect(viewport.plugins.get('animate')).toBeUndefined();
     });
 
+    it.each([
+        ['a y-axis pointing up', 1, -1],
+        ['a different scale per axis', 2, 0.5],
+    ])('keeps the zoom when only the position is animated with %s', (_name, scaleX, scaleY) =>
+    {
+        const { viewport } = createViewport();
+
+        viewport.scale.set(scaleX, scaleY);
+        viewport.animate({ time: 100, position: { x: 1000, y: 500 } });
+        frames(viewport, 3);
+        expect(viewport.scale.x).toBe(scaleX);
+        expect(viewport.scale.y).toBe(scaleY);
+
+        frames(viewport, 10);
+        expect(viewport.scale.x).toBe(scaleX);
+        expect(viewport.scale.y).toBe(scaleY);
+        expect(viewport.center.x).toBeCloseTo(1000);
+        expect(viewport.center.y).toBeCloseTo(500);
+    });
+
+    it('keeps the center when clampZoom limits only one axis', () =>
+    {
+        const { viewport } = createViewport();
+
+        viewport.clampZoom({ maxScale: { x: 4, y: 1.2 } });
+        viewport.moveCenter(1000, 500);
+        viewport.animate({ time: 100, scale: 2 });
+        frames(viewport, 10);
+        expect(viewport.scale.x).toBeCloseTo(2);
+        expect(viewport.scale.y).toBeCloseTo(1.2);
+        expect(viewport.center.x).toBeCloseTo(1000);
+        expect(viewport.center.y).toBeCloseTo(500);
+    });
+
     it('stops on user input with removeOnInterrupt, including the wheel (#524)', () =>
     {
         const { viewport, canvas } = createViewport();
