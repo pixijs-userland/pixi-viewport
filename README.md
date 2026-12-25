@@ -12,6 +12,10 @@ If pixi-viewport is useful to you, you can [sponsor its development on GitHub](h
 
 Starting in October 2026, [Claude](https://www.anthropic.com/claude) (an AI model by Anthropic) assists with editing this code, including code review, bug fixes, and changes to documentation. A maintainer reviews every change before it is released. If you prefer not to use software developed with AI assistance, please take this into account when choosing whether to use pixi-viewport.
 
+## v7.1.1
+
+`animate()` keeps the zoom when it only moves the viewport, including when the x and y scales differ or one is negative (a flipped axis). Before, the first frame copied one scale to the other. Animated zooms also respect separate x and y limits in `clampZoom()`. Thanks to [@imeerkhurram](https://github.com/imeerkhurram) ([#541](https://github.com/pixijs-userland/pixi-viewport/pull/541)).
+
 ## v7.1.0
 
 Adds `containerOptions`, which passes pixi's `ContainerOptions` to the underlying `Container`, for example `new Viewport({ events, containerOptions: { label: 'world', x: 100 } })`. The viewport still sets `eventMode` and `hitArea` itself (use `forceHitArea` for a fixed hit area). Thanks to [@mspiess](https://github.com/mspiess) ([#538](https://github.com/pixijs-userland/pixi-viewport/pull/538)).
