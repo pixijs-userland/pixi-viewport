@@ -136,11 +136,6 @@ export class SnapZoom extends Plugin
         if (this.options.time === 0)
         {
             parent.scale.set(this.xScale, this.yScale);
-
-            if (this.options.removeOnComplete)
-            {
-                this.parent.plugins.remove('snap-zoom');
-            }
         }
         else if (options.forceStart)
         {
