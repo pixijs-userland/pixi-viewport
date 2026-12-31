@@ -887,6 +887,12 @@ export class Viewport extends Container
     {
         this.plugins.add('snap-zoom', new SnapZoom(this, options));
 
+        // the plugin can't remove itself from its constructor: it isn't added yet
+        if (options?.time === 0 && options.removeOnComplete)
+        {
+            this.plugins.remove('snap-zoom');
+        }
+
         return this;
     }
 
