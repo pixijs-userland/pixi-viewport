@@ -258,7 +258,7 @@ export class MouseEdges extends Plugin
 
         if (this.horizontal && decelerate && !this.options.noDecelerate)
         {
-            decelerate.activate({ x: (this.horizontal * this.options.speed * this.reverse) / (1000 / 60) });
+            decelerate.activate({ x: (-this.horizontal * this.options.speed) / (1000 / 60) });
         }
     }
 
@@ -268,7 +268,7 @@ export class MouseEdges extends Plugin
 
         if (this.vertical && decelerate && !this.options.noDecelerate)
         {
-            decelerate.activate({ y: (this.vertical * this.options.speed * this.reverse) / (1000 / 60) });
+            decelerate.activate({ y: (-this.vertical * this.options.speed) / (1000 / 60) });
         }
     }
 
