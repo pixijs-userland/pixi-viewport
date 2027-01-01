@@ -12,6 +12,17 @@ If pixi-viewport is useful to you, you can [sponsor its development on GitHub](h
 
 Starting in October 2026, [Claude](https://www.anthropic.com/claude) (an AI model by Anthropic) assists with editing this code, including code review, bug fixes, and changes to documentation. A maintainer reviews every change before it is released. If you prefer not to use software developed with AI assistance, please take this into account when choosing whether to use pixi-viewport.
 
+## v7.1.2
+
+Fixes for edge scrolling and `snapZoom()`:
+
+- The viewport glides after edge scrolling (`edgeScroll()` or `mouseEdges()` with `decelerate()`) however long ago the last drag was. Before, the glide got shorter as time passed, and after a few seconds there was none. Calling `activate()` on the decelerate plugin yourself had the same problem.
+- With `reverse: true`, edge scrolling keeps going when the mouse is at the very edge of the viewport. Before, it could stop there as if the mouse had left.
+- With `mouseEdges({ reverse: true })`, the viewport glides on the way it was scrolling instead of back the other way. Thanks to [@hyunseo1290j-commits](https://github.com/hyunseo1290j-commits) ([#543](https://github.com/pixijs-userland/pixi-viewport/pull/543)).
+- `snapZoom({ time: 0, removeOnComplete: true })` removes the plugin after zooming. Before, it stayed and pulled the next zoom back. Thanks to [@hyunseo1290j-commits](https://github.com/hyunseo1290j-commits) ([#542](https://github.com/pixijs-userland/pixi-viewport/pull/542)).
+
+If you extend `Decelerate`, its protected field `timeSinceRelease` is now `timeSinceReleaseX` and `timeSinceReleaseY`. Nothing changes for anyone else.
+
 ## v7.1.1
 
 `animate()` keeps the zoom when it only moves the viewport, including when the x and y scales differ or one is negative (a flipped axis). Before, the first frame copied one scale to the other. Animated zooms also respect separate x and y limits in `clampZoom()`. Thanks to [@imeerkhurram](https://github.com/imeerkhurram) ([#541](https://github.com/pixijs-userland/pixi-viewport/pull/541)).
