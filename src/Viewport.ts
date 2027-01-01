@@ -222,6 +222,7 @@ export class Viewport extends Container
     private _dirty?: boolean;
     private _forceHitArea?: IHitArea | null;
     private _hitAreaDefault?: Rectangle;
+    private _visibleBounds?: Rectangle;
     private _pause?: boolean;
     private readonly tickerFunction?: () => void;
     private _worldWidth?: number | null;
@@ -319,8 +320,12 @@ export class Viewport extends Container
 
             if (!this.forceHitArea)
             {
-                // reuse one rectangle instead of allocating a new one every frame
-                this._hitAreaDefault = this.getVisibleBounds(this._hitAreaDefault);
+                // Pointer events are tested against the last frame pixi drew, which may be from before this update.
+                // Cover the previous update's bounds too, or a pointer at the edge counts as outside while moving.
+                // Reuses its rectangles instead of allocating new ones every frame.
+                this._visibleBounds ??= this.getVisibleBounds();
+                this._hitAreaDefault ??= new Rectangle();
+                this._hitAreaDefault.copyFrom(this._visibleBounds).enlarge(this.getVisibleBounds(this._visibleBounds));
                 this.hitArea = this._hitAreaDefault;
             }
 

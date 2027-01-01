@@ -209,6 +209,43 @@ describe('EdgeScroll', () =>
     });
 });
 
+describe('hit area while scrolling', () =>
+{
+    // pixi hit-tests against the last frame it drew, which is from before this update if it renders first
+    it.each(['edgeScroll', 'mouseEdges'] as const)('keeps a pointer at the edge in the viewport (%s, reversed)', (method) =>
+    {
+        for (const screenX of [0, SCREEN_WIDTH - 1])
+        {
+            const { viewport } = createViewport();
+
+            viewport[method]({ distance: 20, reverse: true });
+            viewport.moveCenter(1000, 1000);
+            frames(viewport, 2);
+            hover(viewport, screenX, 300);
+
+            const drawn = viewport.toWorld(screenX, 300);
+            const x = viewport.x;
+
+            frames(viewport);
+            expect(viewport.x).not.toBe(x);
+            expect(viewport.hitArea!.contains(drawn.x, drawn.y)).toBe(true);
+
+            const updated = viewport.toWorld(screenX, 300);
+
+            expect(viewport.hitArea!.contains(updated.x, updated.y)).toBe(true);
+        }
+    });
+
+    it('is the visible world once the viewport stops', () =>
+    {
+        const { viewport } = createViewport();
+
+        viewport.moveCenter(1000, 1000);
+        frames(viewport, 2);
+        expect(viewport.hitArea).toMatchObject(viewport.getVisibleBounds());
+    });
+});
+
 describe('MouseEdges (deprecated)', () =>
 {
     it('keeps its documented speed: speed * speed * 0.06 world pixels per update', () =>

@@ -180,7 +180,8 @@ describe('Viewport', () =>
         const hitArea = viewport.hitArea;
 
         viewport.moveCorner(300, 400);
-        frames(viewport);
+        // the first update after a move also covers the bounds from before it
+        frames(viewport, 2);
         expect(viewport.hitArea).toBe(hitArea);
         expect(viewport.hitArea?.contains(310, 410)).toBe(true);
         expect(viewport.hitArea?.contains(290, 410)).toBe(false);
