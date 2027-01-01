@@ -102,8 +102,11 @@ export class Decelerate extends Plugin
     /** Saved list of recent viewport position snapshots, to estimate velocity. */
     protected saved: Array<IDecelerateSnapshot>;
 
-    /** The time since the user released panning of the viewport. */
-    protected timeSinceRelease: number;
+    /** The time since the viewport started decelerating along the x-axis. */
+    protected timeSinceReleaseX: number;
+
+    /** The time since the viewport started decelerating along the y-axis. */
+    protected timeSinceReleaseY: number;
 
     /**
      * This is called by {@link Viewport.decelerate}.
@@ -114,7 +117,7 @@ export class Decelerate extends Plugin
 
         this.options = Object.assign({}, DEFAULT_DECELERATE_OPTIONS, options);
         this.saved = [];
-        this.timeSinceRelease = 0;
+        this.timeSinceReleaseX = this.timeSinceReleaseY = 0;
 
         this.reset();
         this.parent.on('moved', this.handleMoved, this);
@@ -200,7 +203,7 @@ export class Decelerate extends Plugin
                     this.x = (this.parent.x - save.x) / time;
                     this.y = (this.parent.y - save.y) / time;
                     this.percentChangeX = this.percentChangeY = this.options.friction;
-                    this.timeSinceRelease = 0;
+                    this.timeSinceReleaseX = this.timeSinceReleaseY = 0;
                     break;
                 }
             }
@@ -224,11 +227,13 @@ export class Decelerate extends Plugin
         {
             this.x = options.x;
             this.percentChangeX = this.options.friction;
+            this.timeSinceReleaseX = 0;
         }
         if (typeof options.y !== 'undefined')
         {
             this.y = options.y;
             this.percentChangeY = this.options.friction;
+            this.timeSinceReleaseY = 0;
         }
     }
 
@@ -249,12 +254,11 @@ export class Decelerate extends Plugin
 
         const moved = this.x || this.y;
 
-        const ti = this.timeSinceRelease;
-        const tf = this.timeSinceRelease + elapsed;
-
         if (this.x)
         {
             const k = this.percentChangeX;
+            const ti = this.timeSinceReleaseX;
+            const tf = ti + elapsed;
             const lnk = Math.log(k);
 
             // Apply velocity delta on the viewport x-coordinate.
@@ -266,6 +270,8 @@ export class Decelerate extends Plugin
         if (this.y)
         {
             const k = this.percentChangeY;
+            const ti = this.timeSinceReleaseY;
+            const tf = ti + elapsed;
             const lnk = Math.log(k);
 
             // Apply velocity delta on the viewport y-coordinate.
@@ -275,7 +281,8 @@ export class Decelerate extends Plugin
             this.y *= Math.pow(this.percentChangeY, elapsed / TP);
         }
 
-        this.timeSinceRelease += elapsed;
+        this.timeSinceReleaseX += elapsed;
+        this.timeSinceReleaseY += elapsed;
 
         // End decelerate velocity once it goes under a certain amount of precision.
         if (this.x && this.y)
